@@ -1,6 +1,7 @@
 package kiln
 
 import (
+	"context"
 	"database/sql"
 	"time"
 
@@ -22,4 +23,17 @@ func NewMySQL(db *sql.DB, handler Handler, concurrency int, pollInterval time.Du
 	pool := worker.NewPool(store, handler, concurrency, pollInterval)
 
 	return &Queue{store: store, pool: pool}
+}
+
+func (q *Queue) Enqueue(ctx context.Context, msg *TaskMessage) error {
+	err := q.store.Enqueue(ctx, msg)
+	return err
+}
+
+func (q *Queue) Start() {
+	q.pool.Start()
+}
+
+func (q *Queue) Shutdown() {
+	q.pool.Shutdown()
 }
