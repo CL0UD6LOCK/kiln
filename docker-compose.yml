@@ -14,7 +14,7 @@ services:
       - "127.0.0.1:3307:3306"
 
     volumes:
-      - mysql_datd:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
       - ./migrations:/docker-entrypoint-initdb.d:ro
 
     healthcheck:
@@ -24,4 +24,4 @@ services:
       retries: 20
 
 volumes:
-  mysql_data
+  mysql_data:
