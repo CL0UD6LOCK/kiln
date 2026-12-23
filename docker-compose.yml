@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: kill_mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: kiln_local_root
+      MYSQL_DATABASE: kiln_test
+      MYSQL_USER: kiln
+      MYSQL_PASSWORD: kiln_local_pass
+
+    ports:
+      - "127.0.0.1:3307:3306"
+
+    volumes:
+      - mysql_datd:/var/lib/mysql
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql_data
